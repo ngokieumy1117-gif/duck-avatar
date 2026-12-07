@@ -1,0 +1,1 @@
+{ "name": "duck-avatar", "version": "0.1.0", "description": "Pixel duck avatar pane that reacts to Claude: idle, thinking, working, done, error", "types": "./types/index.d.ts" }
