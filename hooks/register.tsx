@@ -152,9 +152,9 @@ const LABEL: Record<Mood, string> = {
 // The band's duck: small when resting, and running back and forth across a
 // track while Claude thinks or works. The run is CSS inside one SVG, so the
 // band never redraws to animate it.
-const SMALL = 44
-// About half the band's width in a usual chat column.
-const TRACK_W = 400
+const SMALL = 28
+// Short on purpose: the duck patrols about half of the band, not all of it.
+const TRACK_W = 180
 
 // The avatar placed on a TRACK_W x SMALL track: standing at the left when
 // `seconds` is null, else running there and back once every `seconds`.
@@ -176,7 +176,7 @@ function track(avatar: string, seconds: number | null): string {
       : `@keyframes run{0%{transform:translate(0px,0px) scaleX(1)}49.99%{transform:translate(${far}px,0px) scaleX(1)}` +
         `50%{transform:translate(${TRACK_W}px,0px) scaleX(-1)}100%{transform:translate(${SMALL}px,0px) scaleX(-1)}}` +
         `.run{animation:run ${seconds}s linear infinite}` +
-        `@keyframes hop{0%,100%{transform:translateY(0px)}50%{transform:translateY(-3px)}}` +
+        `@keyframes hop{0%,100%{transform:translateY(0px)}50%{transform:translateY(-2px)}}` +
         `.hop{animation:hop 0.32s ease-in-out infinite}`
 
   return (
@@ -185,8 +185,8 @@ function track(avatar: string, seconds: number | null): string {
   )
 }
 
-const RUN_THINKING = track(DUCK.thinking ?? DUCK.idle ?? '', 7)
-const RUN_WORKING = track(DUCK.working ?? DUCK.idle ?? '', 4)
+const RUN_THINKING = track(DUCK.thinking ?? DUCK.idle ?? '', 5)
+const RUN_WORKING = track(DUCK.working ?? DUCK.idle ?? '', 3)
 const STAND: Record<string, string> = Object.fromEntries(
   Object.entries(DUCK).map(([key, svg]) => [key, track(svg, null)]),
 )
@@ -366,9 +366,9 @@ export const register: Register = on => {
         flexDirection="row"
         alignItems="center"
         justifyContent="flex-start"
-        gap={2}
-        paddingX={2}
-        paddingY={1}
+        gap={1}
+        paddingX={1}
+        paddingY={0}
         backgroundColor="#fff3d6"
       >
         <Box flexShrink={1}>
