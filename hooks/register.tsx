@@ -153,6 +153,10 @@ const LABEL: Record<Mood, string> = {
 // track while Claude thinks or works. The run is CSS inside one SVG, so the
 // band never redraws to animate it.
 const SMALL = 28
+// The band is this tall, about 30% more than the duck, so the duck gets a bit
+// of air above and below it. The duck sits in the middle of it.
+const TRACK_H = 36
+const DUCK_Y = (TRACK_H - SMALL) / 2
 // Short on purpose: the duck patrols about half of the band, not all of it.
 const TRACK_W = 180
 
@@ -164,7 +168,7 @@ function track(avatar: string, seconds: number | null): string {
     .replace(/^<svg([^>]*)>/, (_, attrs: string) => {
       const kept = attrs.replace(/\s(?:xmlns|width|height|x|y)="[^"]*"/g, '')
 
-      return `<svg x="0" y="0" width="${SMALL}" height="${SMALL}"${kept}><g class="hop">`
+      return `<svg x="0" y="${DUCK_Y}" width="${SMALL}" height="${SMALL}"${kept}><g class="hop">`
     })
     .replace(/<\/svg>\s*$/, '</g></svg>')
   const far = TRACK_W - SMALL
@@ -180,7 +184,7 @@ function track(avatar: string, seconds: number | null): string {
         `.hop{animation:hop 0.32s ease-in-out infinite}`
 
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${TRACK_W} ${SMALL}" width="${TRACK_W}" height="${SMALL}" shape-rendering="crispEdges">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${TRACK_W} ${TRACK_H}" width="${TRACK_W}" height="${TRACK_H}" shape-rendering="crispEdges">` +
     `<style>${style}</style><g class="run">${inner}</g></svg>`
   )
 }
@@ -380,7 +384,7 @@ export const register: Register = on => {
           source={isBusy ? busySource : restSource}
           alt={isBusy ? `duck running: ${current}` : `${character} avatar: ${current}`}
           width={TRACK_W}
-          height={SMALL}
+          height={TRACK_H}
           isInteractive
         />
       </Box>
